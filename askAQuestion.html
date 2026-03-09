@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask a Question - IssueInsight</title>
+    <style>
+      body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #F8FAFC;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 500px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-group {
+    width: 90%;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+.success-message {
+    display: none;
+    background: #10B981;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Ask a Question</h2>
+        <form id="questionForm">
+            <div class="form-group">
+                <label><strong>Issue ID:</strong></label>
+                <input type="text" id="issueId" readonly>
+            </div>
+
+            <div class="form-group">
+                <label><strong>Name:</strong></label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+                <span class="error" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label><strong>Email:</strong></label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+                <span class="error" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+                <label><strong>Title:</strong></label>
+                <input type="text" id="title" placeholder="Enter issue title" required>
+                <span class="error" id="titleError"></span>
+            </div>
+
+            <div class="form-group">
+                <label><strong>Description:</strong></label>
+                <textarea id="description" placeholder="Describe your issue" rows="3" required></textarea>
+                <span class="error" id="descriptionError"></span>
+            </div>
+
+            <div class="form-group">
+                <label><strong>Category:</strong></label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                    <option value="C++">C++</option>
+                </select>
+                <span class="error" id="categoryError"></span>
+            </div>
+
+            <div class="form-group">
+                <label><strong>Priority:</strong></label>
+                <select id="priority" required>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <button type="submit" id="submitQuestionBtn">Submit Issue</button>
+            <div class="success-message" id="successMessage">✅ Issue submitted successfully!</div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            function generateIssueId() {
+                return "ISSUE-" + Math.floor(Math.random() * 900 + 100); 
+            }
+
+            document.getElementById("issueId").value = generateIssueId();
+
+            const form = document.getElementById("questionForm");
+            const successMessage = document.getElementById("successMessage");
+
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                const name = document.getElementById("name").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const title = document.getElementById("title").value.trim();
+                const description = document.getElementById("description").value.trim();
+                const category = document.getElementById("category").value;
+                const priority = document.getElementById("priority").value;
+                const issueId = document.getElementById("issueId").value;
+
+                let isValid = true;
+
+                document.getElementById("nameError").textContent = name.length < 3 ? "Name must be at least 3 characters." : "";
+                document.getElementById("emailError").textContent = email.includes("@") ? "" : "Enter a valid email.";
+                document.getElementById("titleError").textContent = title.length < 5 ? "Title must be at least 5 characters." : "";
+                document.getElementById("descriptionError").textContent = description.length < 10 ? "Description must be at least 10 characters." : "";
+                document.getElementById("categoryError").textContent = category ? "" : "Please select a category.";
+
+                if (!name || !email.includes("@") || title.length < 5 || description.length < 10 || !category) {
+                    isValid = false;
+                }
+
+                if (!isValid) return;
+
+                const issues = JSON.parse(localStorage.getItem("issues")) || [];
+                issues.push({ issueId, name, email, title, description, category, priority });
+                localStorage.setItem("issues", JSON.stringify(issues));
+
+                successMessage.style.display = "block";
+                form.reset();
+                document.getElementById("issueId").value = generateIssueId();
+                setTimeout(() => {
+                    window.location.href = "index.html";
+                }, 1500);
+            });
+        });
+    </script>
+
+</body>
+</html>

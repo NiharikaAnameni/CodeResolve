@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem of the Day - IssueInsight</title>
+    <style>
+        body {
+            font-family: "Playfair Display", serif;
+            margin: 0;
+            padding: 0;
+            background-color: #F8FAFC;
+            display: flex;
+            justify-content: space-between;
+            height: 100vh;
+        }
+
+        /* Left section for problem and editor */
+        .left-container {
+            width: 55%;
+            padding: 20px;
+            text-align: left;
+        }
+
+        .problem-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .problem-container h2 {
+            color: #1E3A8A;
+        }
+
+        .editor-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            font-family: monospace;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px;
+            background: #f4f4f4;
+        }
+
+        .run-btn {
+            background-color: #06B6D4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .run-btn:hover {
+            background-color: #0284C7;
+        }
+
+        /* Right section for debugger output */
+        .output-container {
+            width: 40%;
+            height: 100vh;
+            background: #000;
+            color: #00FF00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 14px;
+            overflow-y: auto;
+            border-left: 2px solid #06B6D4;
+        }
+
+        select {
+            margin-top: 10px;
+            padding: 8px;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Left Section -->
+    <div class="left-container">
+        <!-- Problem of the Day -->
+        <div class="problem-container">
+            <h2>🔥 Problem of the Day</h2>
+            <p id="problem-text">Loading problem...</p>
+        </div>
+
+        <!-- Code Editor -->
+        <div class="editor-container">
+            <h3>Write Your Code:</h3>
+            <select id="language">
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+                <option value="c">C</option>
+                <option value="cpp">C++</option>
+                <option value="java">Java</option>
+            </select>
+            <textarea id="code-editor">// Write your code here...</textarea>
+            <button class="run-btn" onclick="runCode()">Run Code</button>
+        </div>
+    </div>
+
+    <!-- Debugger Output -->
+    <div class="output-container" id="output">Debugger Output:</div>
+
+    <script>
+        const problems = [
+            "Reverse a string without using built-in functions.",
+            "Find the missing number in an array of 1 to N.",
+            "Check if a number is a palindrome.",
+            "Implement a basic LRU Cache.",
+            "Write a function to flatten a nested array.",
+            "Find the longest common prefix in an array of strings."
+        ];
+
+        function loadProblemOfTheDay() {
+            const today = new Date().getDate();
+            document.getElementById("problem-text").innerText = problems[today % problems.length];
+        }
+
+        function runCode() {
+            const code = document.getElementById("code-editor").value;
+            const language = document.getElementById("language").value;
+            const outputDiv = document.getElementById("output");
+
+            try {
+                if (language === "javascript") {
+                    let oldConsoleLog = console.log;
+                    let logMessages = [];
+                    console.log = function(message) {
+                        logMessages.push(message);
+                    };
+
+                    new Function(code)();
+
+                    console.log = oldConsoleLog;
+                    outputDiv.innerHTML = "Debugger Output:<br>" + logMessages.join("<br>");
+                } else if (["python", "c", "cpp", "java"].includes(language)) {
+                    outputDiv.innerHTML = `Execution of ${language} is not supported in-browser. Use a backend compiler.`;
+                }
+            } catch (error) {
+                outputDiv.innerHTML = "Debugger Output:<br><span style='color: red'>" + error + "</span>";
+            }
+        }
+
+        window.onload = loadProblemOfTheDay;
+    </script>
+
+</body>
+</html>

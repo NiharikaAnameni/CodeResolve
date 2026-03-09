@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - IssueInsight</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: "Arial", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #F8FAFC;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .leaderboard-container {
+            width: 50%;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #1E3A8A;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #1E3A8A;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #F1F5F9;
+        }
+
+        tr:hover {
+            background-color: #E2E8F0;
+        }
+
+        .rank {
+            font-weight: bold;
+            color: #06B6D4;
+        }
+
+        .score {
+            font-weight: bold;
+            color: #10B981;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="leaderboard-container">
+        <h2>🏆 IssueInsight Leaderboard</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Username</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+                <!-- Data will be inserted dynamically -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const leaderboardData = [
+            { username: "PixelCoder", score: 1340 },
+            { username: "SyntaxWizard", score: 1250 },
+            { username: "NullPointer", score: 1150 },
+            { username: "DevPhantom", score: 1090 },
+            { username: "ByteNinja", score: 1020 }
+        ];
+
+        function loadLeaderboard() {
+            const leaderboardBody = document.getElementById("leaderboard-body");
+            leaderboardBody.innerHTML = "";
+
+            leaderboardData.forEach((user, index) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td class="rank">#${index + 1}</td>
+                    <td>${user.username}</td>
+                    <td class="score">${user.score}</td>
+                `;
+                leaderboardBody.appendChild(row);
+            });
+        }
+
+        window.onload = loadLeaderboard;
+    </script>
+
+</body>
+</html>

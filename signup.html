@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Form Validation</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .form-group { margin-bottom: 15px; position: relative; }
+        .form-group input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; }
+        .form-group input:focus { outline: none; border-color: #007bff; }
+        .error { color: red; font-size: 12px; }
+        .valid { border-color: green; }
+        .invalid { border-color: red; }
+        .strength-meter { height: 5px; background: lightgray; margin-top: 5px; }
+        .strength-meter div { height: 100%; width: 0%; transition: width 0.3s; }
+        .checklist { font-size: 12px; margin-top: 5px; }
+        .checklist span { display: block; color: red; }
+        .checklist .valid { color: green; }
+        .toggle-password { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; }
+        .feedback { position: absolute; right: 30px; top: 50%; transform: translateY(-50%); font-size: 18px; }
+        .valid-feedback { color: green; }
+        .invalid-feedback { color: red; }
+        /* Smooth Transition for Inputs */
+.form-group input {
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* Enhanced Valid/Invalid Feedback */
+.valid {
+    border-color: green;
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+.invalid {
+    border-color: red;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+}
+
+/* Tooltip for Better Guidance */
+.tooltip {
+    display: none;
+    position: absolute;
+    background: #333;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    top: -25px;
+    right: 10px;
+    white-space: nowrap;
+}
+
+.form-group input:focus + .tooltip {
+    display: block;
+}
+
+/* Animated Strength Meter */
+.strength-meter div {
+    height: 5px;
+    width: 0%;
+    transition: width 0.5s ease-in-out;
+}
+
+/* Toggle Password Icon */
+.toggle-password {
+    font-size: 18px;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.toggle-password:hover {
+    opacity: 0.7;
+    cursor: pointer;
+}
+/* Centering the form */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f4f4f4;
+    margin: 0;
+}
+
+/* Form container */
+#registrationForm {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Input fields with equal spacing */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.form-group input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    font-size: 16px;
+}
+
+/* Submit Button */
+#submitBtn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s ease-in-out;
+}
+
+#submitBtn:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+}
+
+#submitBtn:hover:not(:disabled) {
+    background: #0056b3;
+}
+.error {
+    color: red;
+    display: block;
+}
+.hidden {
+    display: none;
+}
+
+    </style>
+</head>
+<body>
+    <form id="registrationForm">
+        <div class="form-group">
+            <label>Name:</label>
+            <input type="text" id="name" required>
+            <span class="feedback" id="nameFeedback"></span>
+            <span class="error" id="nameError">Name must be at least 3 characters long.</span>
+        </div>
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" id="email" required>
+            <span class="feedback" id="emailFeedback"></span>
+            <span class="error" id="emailError">Enter a valid email address.</span>
+
+        </div>
+        <div class="form-group">
+            <label>Password:</label>
+            <input type="password" id="password" required>
+            <span class="toggle-password" onclick="togglePassword()">👁️</span>
+            <span class="feedback" id="passwordFeedback"></span>
+            <div class="strength-meter"><div id="strengthBar"></div></div>
+            <div class="checklist" id="passwordChecklist">
+                <span id="charCheck">❌ At least 8 characters</span>
+                <span id="uppercaseCheck">❌ One uppercase letter</span>
+                <span id="numberCheck">❌ One number</span>
+                <span id="specialCheck">❌ One special character</span>
+            </div>
+            <span class="error" id="passwordError"></span>
+        </div>
+        <div class="form-group">
+            <label>Confirm Password:</label>
+            <input type="password" id="confirmPassword" required>
+            <span class="feedback" id="confirmPasswordFeedback"></span>
+            <span class="error" id="confirmPasswordError"></span>
+        </div>
+        
+        <button type="submit" id="submitBtn" disabled>Register</button>
+    </form>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById("password");
+            const toggleIcon = document.querySelector(".toggle-password");
+            passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+        }
+
+        function showFeedback(input, feedbackElement, isValid) {
+            feedbackElement.textContent = isValid ? "✔" : "✖";
+            feedbackElement.className = isValid ? "feedback valid-feedback" : "feedback invalid-feedback";
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const nameInput = document.getElementById("name");
+            const emailInput = document.getElementById("email");
+            const passwordInput = document.getElementById("password");
+            const confirmPasswordInput = document.getElementById("confirmPassword");
+            const submitBtn = document.getElementById("submitBtn");
+            const nameFeedback = document.getElementById("nameFeedback");
+            const emailFeedback = document.getElementById("emailFeedback");
+            const passwordFeedback = document.getElementById("passwordFeedback");
+            const confirmPasswordFeedback = document.getElementById("confirmPasswordFeedback");
+
+            function validateName() {
+                const regex = /^[A-Za-z ]+$/;
+                const isValid = nameInput.value.length >= 3 && regex.test(nameInput.value);
+                showFeedback(nameInput, nameFeedback, isValid);
+                return isValid;
+            }
+
+            function validateEmail() {
+                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                const isValid = regex.test(emailInput.value);
+                showFeedback(emailInput, emailFeedback, isValid);
+                return isValid;
+            }
+
+            function validateConfirmPassword() {
+                const isValid = confirmPasswordInput.value === passwordInput.value;
+                showFeedback(confirmPasswordInput, confirmPasswordFeedback, isValid);
+                return isValid;
+            }
+
+            function checkFormValidity() {
+                submitBtn.disabled = !(validateName() && validateEmail() && validatePassword() && validateConfirmPassword());
+            }
+            function validatePassword() {
+                const passwordError = document.getElementById("passwordError");
+                const password = passwordInput.value;
+                const regex = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+                charCheck.classList.toggle("valid", password.length >= 8);
+                uppercaseCheck.classList.toggle("valid", /[A-Z]/.test(password));
+                numberCheck.classList.toggle("valid", /\d/.test(password));
+                specialCheck.classList.toggle("valid", /[^A-Za-z0-9]/.test(password));
+                charCheck.textContent = password.length >= 8 ? "✔ At least 8 characters" : "❌ At least 8 characters";
+                uppercaseCheck.textContent = /[A-Z]/.test(password) ? "✔ One uppercase letter" : "❌ One uppercase letter";
+                numberCheck.textContent = /\d/.test(password) ? "✔ One number" : "❌ One number";
+                specialCheck.textContent = /[^A-Za-z0-9]/.test(password) ? "✔ One special character" : "❌ One special character";
+                
+                const strength = regex.test(password) ? "strong" : "weak";
+                strengthBar.style.width = password.length * 10 + "%";
+                strengthBar.style.background = regex.test(password) ? "green" : "red";
+                
+                if (!regex.test(password)) {
+                    passwordError.textContent = "Password must meet all requirements.";
+                    passwordInput.classList.add("invalid");
+                    return false;
+                }
+                passwordError.textContent = "";
+                passwordInput.classList.remove("invalid");
+                passwordInput.classList.add("valid");
+                return true;
+            }
+            document.querySelectorAll(".form-group input").forEach((input) => {
+                input.addEventListener("focus", function () {
+                const tooltip = this.nextElementSibling;
+                if (tooltip && tooltip.classList.contains("tooltip")) {
+                    tooltip.style.display = "block";
+                }
+            });
+
+            input.addEventListener("blur", function () {
+                const tooltip = this.nextElementSibling;
+                if (tooltip && tooltip.classList.contains("tooltip")) {
+                    tooltip.style.display = "none";
+                }
+            });
+        });
+        document.addEventListener("DOMContentLoaded", function () {
+            const nameInput = document.getElementById("name");
+            const emailInput = document.getElementById("email");
+            const passwordInput = document.getElementById("password");
+            const confirmPasswordInput = document.getElementById("confirmPassword");
+
+            if (localStorage.getItem("name")) nameInput.value = localStorage.getItem("name");
+            if (localStorage.getItem("email")) emailInput.value = localStorage.getItem("email");
+            if (localStorage.getItem("password")) passwordInput.value = localStorage.getItem("password");
+            if (localStorage.getItem("confirmPassword")) confirmPasswordInput.value = localStorage.getItem("confirmPassword");
+
+            nameInput.addEventListener("input", () => localStorage.setItem("name", nameInput.value));
+            emailInput.addEventListener("input", () => localStorage.setItem("email", emailInput.value));
+            passwordInput.addEventListener("input", () => localStorage.setItem("password", passwordInput.value));
+            confirmPasswordInput.addEventListener("input", () => localStorage.setItem("confirmPassword", confirmPasswordInput.value));
+});
+
+
+        function updateStrengthMeter(strength) {
+            const strengthBar = document.getElementById("strengthBar");
+            strengthBar.style.width = strength + "%";
+        }
+        document.addEventListener("DOMContentLoaded", function () {
+            function removeErrorMessage(input, errorElement) {
+                input.addEventListener("input", function () {
+            if (input.classList.contains("invalid")) {
+                errorElement.textContent = "";
+                errorElement.style.display = "none";
+                input.classList.remove("invalid");
+                input.classList.add("valid");
+            }
+        });
+    }
+
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+
+    removeErrorMessage(nameInput, document.getElementById("nameError"));
+    removeErrorMessage(emailInput, document.getElementById("emailError"));
+    removeErrorMessage(passwordInput, document.getElementById("passwordError"));
+    removeErrorMessage(confirmPasswordInput, document.getElementById("confirmPasswordError"));
+});
+
+
+
+
+            [nameInput, emailInput, passwordInput, confirmPasswordInput].forEach(input => {
+                input.addEventListener("input", function() {
+                    if (input === nameInput) validateName();
+                    if (input === emailInput) validateEmail();
+                    if (input === passwordInput) validatePassword();
+                    if (input === confirmPasswordInput) validateConfirmPassword();
+                    checkFormValidity();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IssueInsight</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://unpkg.com/lucide-icons/dist/umd/lucide.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <img src="https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?w=64&h=64&fit=crop" alt="Logo">
+                <h1>IssueInsight</h1>
+            </div>
+            
+            <div class="nav-items">
+                <a href="#" class="nav-item active">
+                    <i data-lucide="home"></i>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="message-square"></i>
+                    Discussions
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="calendar"></i>
+                    Schedule
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="award"></i>
+                    Leaderboard
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    Settings
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="help-circle"></i>
+                    Help
+                </a>
+            </div>
+
+            <a href="#" class="logout">
+                <i data-lucide="log-out"></i>
+                Logout
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-left">
+                    <h1>Code  <br/> Collaborate <br/>  Conquer</h1>
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search issues, questions, or topics...">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="auth-buttons">
+                        <button class="btn-login">Login</button>
+                        <button class="btn-signup">Sign up</button>
+                    </div>
+                    <div class="user-profile">
+                        <div class="profile-icon">
+                            <i data-lucide="user"></i>
+                            <span class="status-dot"></span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn primary" id="askQuestionButton">
+                    <i data-lucide="plus-circle"></i>
+                    Ask a Question
+                </button>
+                <button class="btn secondary" id="problem-button">
+                    <i data-lucide="calendar"></i>
+                    Problem of the Day
+                </button>
+            </div>
+
+            <!-- Trending Questions -->
+            <section class="card trending">
+                <h2>Trending Questions</h2>
+                <div class="ticket-container">
+                    <div class="ticket">
+                        <div class="ticket-header">
+                            <span class="ticket-id">ISSUE-123</span>
+                            <span class="status open">open</span>
+                        </div>
+                        <p>Authentication bug in login flow</p>
+                    </div>
+                    <div class="ticket">
+                        <div class="ticket-header">
+                            <span class="ticket-id">ISSUE-124</span>
+                            <span class="status in-progress">in progress</span>
+                        </div>
+                        <p>Performance optimization needed</p>
+                    </div>
+                    <div class="ticket">
+                        <div class="ticket-header">
+                            <span class="ticket-id">ISSUE-125</span>
+                            <span class="status open">open</span>
+                        </div>
+                        <p>Mobile responsive design issues</p>
+                    </div>
+                    <button class="nav-arrow">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Categories -->
+            <section class="card categories">
+                <h2>Categories</h2>
+                <div class="category-container">
+                    <button class="category-btn" data-category="JavaScript">JavaScript</button>
+                    <button class="category-btn" data-category="Python">Python</button>
+                    <button class="category-btn" data-category="Java">Java</button>
+                    <button class="category-btn" data-category="C++">C++</button>
+                    <button class="category-btn" data-category="Ruby">Ruby</button>
+                    <button class="category-btn" data-category="Go">Go</button>
+                    <button class="category-btn" data-category="Rust">Rust</button>
+                    <button class="category-btn" data-category="TypeScript">TypeScript</button>
+                    <button class="category-btn" data-category="PHP">PHP</button>
+                    <button class="category-btn" data-category="Swift">Swift</button>
+                    <button class="category-btn" data-category="Kotlin">Kotlin</button>
+                    <button class="category-btn view-all" data-category="All">View All</button>
+                </div>
+            </section>
+            
+            <section class="card trending">
+                <h2>Filtered Issues</h2>
+                <div class="ticket-container" id="filteredIssues">
+                    <p>Select a category to view issues.</p>
+                </div>
+            </section>
+
+            <!-- Live Chart & Community -->
+            <div class="grid-section">
+                <section class="card">
+                    <h2>Live Activity</h2>
+                    <button class="btn gradient-btn">
+                        <i data-lucide="line-chart"></i>
+                        View Live Chart
+                    </button>
+                </section>
+
+                <section class="card">
+                    <h2>Scheduled Q&A</h2>
+                    <div class="qa-sessions">
+                        <div class="qa-session">
+                            <i data-lucide="calendar"></i>
+                            <div>
+                                <h3>Advanced React Patterns</h3>
+                                <p>Tomorrow, 2:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="qa-session">
+                            <i data-lucide="calendar"></i>
+                            <div>
+                                <h3>System Design Workshop</h3>
+                                <p>Friday, 3:30 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Leaderboard -->
+            <section class="card leaderboard">
+                <h2>Top Contributors</h2>
+                <div class="developers">
+                    <div class="developer gold">
+                        <div class="badge">
+                            <i data-lucide="award"></i>
+                        </div>
+                        <span class="dev-id">DEV-001</span>
+                        <h3>Sarah Johnson</h3>
+                        <p>2500 points</p>
+                    </div>
+                    <div class="developer silver">
+                        <div class="badge">
+                            <i data-lucide="award"></i>
+                        </div>
+                        <span class="dev-id">DEV-002</span>
+                        <h3>Mike Chen</h3>
+                        <p>2300 points</p>
+                    </div>
+                    <div class="developer bronze">
+                        <div class="badge">
+                            <i data-lucide="award"></i>
+                        </div>
+                        <span class="dev-id">DEV-003</span>
+                        <h3>Alex Kumar</h3>
+                        <p>2100 points</p>
+                    </div>
+                </div>
+                <div >
+                <button class="insights" id="leaderboard-button">
+                    <h3>Leaderboard Insights</h3>
+                    </button>
+                    <p>Top contributors are selected based on problem-solving rate, solution quality, and community engagement.</p>
+                </div>
+            </section>
+
+            <footer>
+                <p>© 2025 IssueInsight. All rights reserved.</p>
+            </footer>
+        </main>
+    </div>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    
+        document.addEventListener("DOMContentLoaded", function () {
+            
+            const problemButton = document.getElementById("problem-button");
+            if (problemButton) {
+                problemButton.addEventListener("click", function () {
+                    console.log("Problem of the Day button clicked! Navigating...");
+                    window.location.href = "problemOfDay.html"; 
+                });
+            } else {
+                console.error("Problem of the Day button not found! Check HTML.");
+            }
+    
+            // Leaderboard Navigation
+            const leaderboardButton = document.getElementById("leaderboard-button");
+            if (leaderboardButton) {
+                leaderboardButton.addEventListener("click", function () {
+                    console.log("Leaderboard button clicked! Navigating...");
+                    window.location.href = "Leaderboard.html"; 
+                });
+            } else {
+                console.error("Leaderboard button not found! Check HTML.");
+            }
+        });
+        document.addEventListener("DOMContentLoaded", function () {
+    const signUpButton = document.querySelector(".btn-signup");
+
+    if (signUpButton) {
+        signUpButton.addEventListener("click", function () {
+            console.log("Sign Up button clicked! Redirecting...");
+            window.location.href = "signup.html"; 
+        });
+    }
+});
+document.addEventListener("DOMContentLoaded", function () {
+    const askQuestionButton = document.getElementById("askQuestionButton");
+
+    if (askQuestionButton) {
+        askQuestionButton.addEventListener("click", function () {
+            console.log("Ask a Question button clicked! Redirecting...");
+            window.location.href = "askAQuestion.html"; 
+        });
+    } else {
+        console.error("Ask a Question button not found! Check HTML.");
+    }
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const categoryButtons = document.querySelectorAll(".category-btn");
+    const issuesContainer = document.getElementById("filteredIssues");
+
+    // Retrieve stored issues from Local Storage
+    const issues = JSON.parse(localStorage.getItem("issues")) || [];
+
+    function loadFilteredIssues(category = "All") {
+            const issues = JSON.parse(localStorage.getItem("issues")) || [];
+            const filteredContainer = document.getElementById("filteredIssues");
+
+            filteredContainer.innerHTML = ""; 
+
+            const filteredIssues = category === "All" ? issues : issues.filter(issue => issue.category === category);
+
+            if (filteredIssues.length === 0) {
+                filteredContainer.innerHTML = "<p>No issues found for this category.</p>";
+                return;
+            }
+
+            filteredIssues.forEach(issue => {
+                const issueElement = document.createElement("div");
+                issueElement.classList.add("ticket");
+                issueElement.innerHTML = `
+                    <strong>${issue.issueId}</strong> - ${issue.title} (${issue.category})
+                    <p>${issue.description}</p>
+                `;
+                filteredContainer.appendChild(issueElement);
+            });
+        }
+
+        document.getElementById("filterCategory").addEventListener("change", function() {
+            loadFilteredIssues(this.value);
+        });
+
+        loadFilteredIssues();
+ document.querySelectorAll(".solve-btn").forEach(button => {
+        button.addEventListener("click", function () {
+            const issueId = this.getAttribute("data-issueid");
+            localStorage.setItem("currentIssue", issueId); // Store issue ID for details page
+            window.location.href = "solveIssue.html"; // Redirect to solve page
+        });
+    });
+});
+
+
+
+    </script>
+    
+</body>
+</html> 
